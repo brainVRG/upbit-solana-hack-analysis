@@ -2,6 +2,6 @@
 __pycache__/
 *.csv
 *.json
-forensic_reports/
-plots/
+# forensic_reports/
+# plots/
 .DS_Store
