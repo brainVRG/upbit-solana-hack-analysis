@@ -32,7 +32,9 @@
 - [🇺🇸 English Description](#english-desc)
 - [🇰🇷 Korean Description (한국어 설명)](#korean-desc)
 <br>
+
 <a id="english-desc"></a>
+
 ## 🇺🇸 English Description
 
 ### 1. Project Overview
@@ -153,7 +155,9 @@ This plot illustrates the **separability** between Normal (Blue box) and Hacker 
 ---
 
 <br><br>
+
 <a id="korean-desc"></a>
+
 ## 🇰🇷 Korean Description
 
 ### 1. 프로젝트 개요
