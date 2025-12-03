@@ -72,16 +72,16 @@ class AutoEncoder(nn.Module):
             nn.Linear(input_dim, 64),
             nn.BatchNorm1d(64),
             nn.LeakyReLU(),
-            nn.Linear(64, 32),
-            nn.BatchNorm1d(32),
+            nn.Linear(64, 16),
+            nn.BatchNorm1d(16),
             nn.LeakyReLU(),
-            nn.Linear(32, 16) # Latent
+            nn.Linear(16, 8) # Latent
         )
         self.decoder = nn.Sequential(
-            nn.Linear(16, 32),
-            nn.BatchNorm1d(32),
+            nn.Linear(8, 16),
+            nn.BatchNorm1d(16),
             nn.LeakyReLU(),
-            nn.Linear(32, 64),
+            nn.Linear(16, 64),
             nn.BatchNorm1d(64),
             nn.LeakyReLU(),
             nn.Linear(64, input_dim)
@@ -110,7 +110,7 @@ if __name__ == "__main__":
     train_losses = []
     
     model.train()
-    for epoch in range(150):
+    for epoch in range(400):
         epoch_loss = 0
         for data in train_loader:
             inputs = data[0]
@@ -123,8 +123,8 @@ if __name__ == "__main__":
         
         avg_loss = epoch_loss / len(train_loader)
         train_losses.append(avg_loss)
-        if (epoch+1) % 10 == 0:
-            print(f" Epoch [{epoch+1}/150] Loss: {avg_loss:.6f}")
+        if (epoch+1) % 20 == 0:
+            print(f" Epoch [{epoch+1}/400] Loss: {avg_loss:.6f}")
             
     # Evaluation
     model.eval()
