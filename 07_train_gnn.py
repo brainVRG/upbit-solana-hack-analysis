@@ -114,7 +114,7 @@ if __name__ == "__main__":
     train_edge_index = edge_index[:, train_mask]
     train_edge_attr = edge_attr[train_mask]
     
-    for epoch in range(2000):
+    for epoch in range(4000):
         optimizer.zero_grad()
         recon, _ = model(x, train_edge_index)
         loss = criterion(recon, train_edge_attr)
@@ -122,7 +122,7 @@ if __name__ == "__main__":
         optimizer.step()
         
         train_losses.append(loss.item())
-        if (epoch+1)%20 == 0:
+        if (epoch+1)%100 == 0:
             print(f" Epoch {epoch+1}: Loss {loss.item():.6f}")
             
     # Evaluation
