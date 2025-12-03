@@ -1,0 +1,11 @@
+services:
+  analysis-lab:
+    build: .                 # Build using the Dockerfile in the current directory.
+    container_name: upbit_hack_analyzer
+    volumes:
+      - .:/app               # Bind mount the host directory (.) to the container directory (/app).
+                             
+    env_file:
+      - .env                 # Load environment variables (e.g., API keys) from the .env file.
+    working_dir: /app
+    tty: true                # Keep the container running (allocates a pseudo-TTY).

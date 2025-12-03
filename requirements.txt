@@ -1,0 +1,10 @@
+pandas
+numpy
+requests
+python-dotenv
+matplotlib
+seaborn
+plotly
+scikit-learn
+torch
+torch_geometric
